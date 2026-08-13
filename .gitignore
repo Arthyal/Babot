@@ -1,0 +1,6 @@
+venv/
+
+# Python cache
+
+# Environment variables
+.env
