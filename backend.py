@@ -6,12 +6,15 @@ from langgraph.checkpoint.memory import MemorySaver
 from langchain_groq import ChatGroq
 from dotenv import load_dotenv
 from langsmith import traceable
+import os
 
 load_dotenv()
 
+key = os.getenv("GROQ_API_KEY")
+
 llm = ChatGroq(
     model="llama-3.3-70b-versatile",   # good default; try "qwen-2.5-32b" or "mixtral-8x7b-32768" too
-    api_key=GROQ_API_KEY,
+    api_key=key,
     temperature=0.7,
     max_tokens=1024,
 )
